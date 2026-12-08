@@ -1,0 +1,30 @@
+## json us.amazon.nova-micro-v1:0
+Compare 3 laptops for a developer under  |   6.8s | repair=2 | end=error | 0 comps []
+    Validation failed for component 'Column': components.root.children.list[function-after[SingleReference(), str]].0: Expected string, received object (input should be a valid string)
+components.root.chi
+Help me plan a 3-day trip to Cusco       |   7.0s | repair=2 | end=error | 0 comps []
+    Validation failed for component 'Column': components.root.children.list[function-after[SingleReference(), str]].0: Expected string, received object (input should be a valid string)
+components.root.chi
+Create a quick survey about remote work  |   4.9s | repair=2 | end=error | 0 comps []
+    The direct JSON block is not JSON: Invalid JSON at 913: expected ',' or ']'
+## json us.amazon.nova-lite-v1:0
+I want to book a table for dinner in Lim |   4.3s | repair=0 | end=done | 7 comps ['Button', 'Column', 'DateTimeInput', 'Text', 'TextField']
+Compare 3 laptops for a developer under  |  14.0s | repair=2 | end=error | 0 comps []
+    Validation failed for component 'Column': components.laptop1_content.children.list[function-after[SingleReference(), str]].0: Expected string, received object (input should be a valid string)
+componen
+Help me plan a 3-day trip to Cusco       |  14.2s | repair=1 | end=done | 0 comps []
+Create a quick survey about remote work  |   7.8s | repair=1 | end=done | 6 comps ['Button', 'ChoicePicker', 'Column', 'Text', 'TextField']
+## json us.amazon.nova-2-lite-v1:0
+I want to book a table for dinner in Lim |   3.8s | repair=0 | end=done | 8 comps ['Button', 'Card', 'Column', 'DateTimeInput', 'Text', 'TextField']
+Compare 3 laptops for a developer under  |   6.9s | repair=1 | end=done | 8 comps ['Card', 'Column', 'List', 'Text']
+Help me plan a 3-day trip to Cusco       |  12.5s | repair=2 | end=error | 0 comps []
+    Validation failed for component 'Column': components.day1-content.id: Component id 'day1-content' must be a valid UAX #31 identifier
+'Column': components.day2-content.id: Component id 'day2-content' m
+Create a quick survey about remote work  |   6.8s | repair=1 | end=done | 7 comps ['Button', 'ChoicePicker', 'Column', 'Slider', 'Text', 'TextField']
+## json us.amazon.nova-pro-v1:0
+I want to book a table for dinner in Lim |   5.4s | repair=0 | end=done | 7 comps ['Button', 'ChoicePicker', 'Column', 'DateTimeInput', 'Slider', 'Text']
+Compare 3 laptops for a developer under  |  15.2s | repair=1 | end=done | 29 comps ['Card', 'Column', 'Row', 'Text']
+Help me plan a 3-day trip to Cusco       |  23.2s | repair=2 | end=error | 0 comps []
+    Validation failed for component 'List': components.day1Activities.children.list[function-after[SingleReference(), str]].0: Expected string, received object (input should be a valid string)
+components.
+Create a quick survey about remote work  |  10.8s | repair=1 | end=done | 9 comps ['Button', 'ChoicePicker', 'Column', 'Slider', 'Text', 'TextField']

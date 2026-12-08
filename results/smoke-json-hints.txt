@@ -1,0 +1,22 @@
+## json+hints us.amazon.nova-2-lite-v1:0 run 1
+I want to book a table for dinner in Lim |   8.4s | repair=2 | end=done | 8 comps ['Button', 'Card', 'Column', 'DateTimeInput', 'Text', 'TextField']
+Compare 3 laptops for a developer under  |   6.0s | repair=0 | end=done | 22 comps ['Button', 'Card', 'Column', 'Image', 'Text']
+Help me plan a 3-day trip to Cusco       |  10.1s | repair=2 | end=error | 0 comps []
+    The direct JSON block is not JSON: Invalid JSON at 1628: expected ',' or ']'
+Create a quick survey about remote work  |   7.2s | repair=2 | end=error | 0 comps []
+    The direct JSON block is not JSON: Invalid JSON at 1274: unexpected end of the JSON text
+## json+hints us.amazon.nova-2-lite-v1:0 run 2
+I want to book a table for dinner in Lim |   8.2s | repair=2 | end=done | 8 comps ['Button', 'Card', 'Column', 'DateTimeInput', 'Text', 'TextField']
+Compare 3 laptops for a developer under  |   9.8s | repair=0 | end=done | 57 comps ['Card', 'Column', 'Image', 'Row', 'Text']
+Help me plan a 3-day trip to Cusco       |   7.7s | repair=1 | end=done | 18 comps ['Card', 'Column', 'Tabs', 'Text']
+Create a quick survey about remote work  |   9.2s | repair=2 | end=done | 7 comps ['Button', 'ChoicePicker', 'Column', 'Slider', 'Text', 'TextField']
+## json+hints us.amazon.nova-pro-v1:0 run 1
+I want to book a table for dinner in Lim |   6.2s | repair=0 | end=done | 6 comps ['Button', 'ChoicePicker', 'Column', 'DateTimeInput', 'Slider', 'Text']
+Compare 3 laptops for a developer under  |  23.8s | repair=2 | end=done | 24 comps ['Card', 'Column', 'List', 'Text']
+Help me plan a 3-day trip to Cusco       |   7.1s | repair=0 | end=done | 17 comps ['Card', 'Column', 'Text']
+Create a quick survey about remote work  |  12.2s | repair=1 | end=done | 9 comps ['Button', 'ChoicePicker', 'Column', 'Slider', 'Text', 'TextField']
+## json+hints us.amazon.nova-pro-v1:0 run 2
+I want to book a table for dinner in Lim |  10.1s | repair=1 | end=done | 6 comps ['Button', 'ChoicePicker', 'Column', 'DateTimeInput', 'Slider', 'Text']
+Compare 3 laptops for a developer under  |   8.1s | repair=0 | end=done | 23 comps ['Card', 'Column', 'List', 'Text']
+Help me plan a 3-day trip to Cusco       |   6.3s | repair=0 | end=done | 18 comps ['Card', 'Column', 'List', 'Text']
+Create a quick survey about remote work  |   4.6s | repair=0 | end=done | 7 comps ['Button', 'ChoicePicker', 'Column', 'Slider', 'Text', 'TextField']
