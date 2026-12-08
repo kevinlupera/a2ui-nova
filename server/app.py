@@ -43,7 +43,7 @@ underscores (day1_card, not day1-card).
 {processor.prompt_snippet}"""
 
 bedrock = boto3.client("bedrock-runtime")
-app = FastAPI()
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 
 class Turn(BaseModel):
@@ -53,11 +53,11 @@ class Turn(BaseModel):
 
 class AgentRequest(BaseModel):
     message: str = Field(min_length=1, max_length=MAX_MESSAGE_CHARS)
-    history: list[Turn] = []
+    history: list[Turn] = Field(default=[], max_length=MAX_HISTORY)
 
 
 def to_converse(history: list[Turn], message: str) -> list[dict]:
-    turns = history[-MAX_HISTORY:]
+    turns = history
     if turns and turns[0].role == "assistant":  # Converse must start with a user turn
         turns = turns[1:]
     return [{"role": t.role, "content": [{"text": t.text}]} for t in turns] + [
@@ -126,6 +126,8 @@ def agent(req: AgentRequest):
 @app.get("/{path:path}")
 def static(path: str):
     root = STATIC_DIR.resolve()
+    if "\0" in path:
+        raise HTTPException(404)
     file = (root / path).resolve()
     if not file.is_relative_to(root):
         raise HTTPException(404)

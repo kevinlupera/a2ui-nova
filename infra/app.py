@@ -34,7 +34,7 @@ fn.add_to_role_policy(
         actions=["bedrock:InvokeModelWithResponseStream"],
         resources=[
             f"arn:aws:bedrock:*:{stack.account}:inference-profile/{MODEL_ID}",
-            "arn:aws:bedrock:*::foundation-model/amazon.nova-*",
+            f"arn:aws:bedrock:*::foundation-model/{MODEL_ID.split('.', 1)[1]}",
         ],
     )
 )

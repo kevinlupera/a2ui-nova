@@ -92,13 +92,13 @@ def test_gives_up_after_max_repairs(monkeypatch):
     assert len(fake.calls) == server.MAX_REPAIRS + 1
 
 
-def test_history_is_forwarded_and_capped(monkeypatch):
+def test_history_is_forwarded_starting_with_user(monkeypatch):
     fake = FakeBedrock(GOOD)
-    history = [{"role": "user" if i % 2 == 0 else "assistant", "text": f"m{i}"} for i in range(30)]
+    history = [{"role": "assistant" if i % 2 == 0 else "user", "text": f"m{i}"} for i in range(server.MAX_HISTORY)]
     post(fake, {"message": "next", "history": history}, monkeypatch)
 
     msgs = fake.calls[0]["messages"]
-    assert len(msgs) == server.MAX_HISTORY + 1
+    assert len(msgs) == server.MAX_HISTORY  # leading assistant turn dropped, new message added
     assert msgs[0]["role"] == "user"
 
 
@@ -113,3 +113,27 @@ def test_serves_web_client(monkeypatch, tmp_path):
     monkeypatch.setattr(server, "STATIC_DIR", tmp_path)
 
     assert TestClient(server.app).get("/").text == "<h1>demo</h1>"
+
+
+def test_static_route_never_escapes_root(monkeypatch, tmp_path):
+    (tmp_path / "static").mkdir()
+    (tmp_path / "static" / "index.html").write_text("INDEX")
+    (tmp_path / "secret.txt").write_text("SECRET")
+    monkeypatch.setattr(server, "STATIC_DIR", tmp_path / "static")
+    client = TestClient(server.app)
+
+    for path in ["/%2e%2e/secret.txt", "/..%2fsecret.txt", "/%252e%252e/secret.txt", f"/{tmp_path}/secret.txt"]:
+        assert "SECRET" not in client.get(path).text
+    assert client.get("/a%00b").status_code == 404
+
+
+def test_rejects_oversized_history(monkeypatch):
+    history = [{"role": "user", "text": "a"}] * (server.MAX_HISTORY + 1)
+    resp = post(FakeBedrock(), {"message": "hi", "history": history}, monkeypatch)
+
+    assert resp.status_code == 422
+
+
+def test_api_docs_are_disabled():
+    resp = TestClient(server.app).get("/openapi.json")
+    assert '"openapi"' not in resp.text

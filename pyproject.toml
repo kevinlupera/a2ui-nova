@@ -17,3 +17,4 @@ package = false
 
 [tool.pytest.ini_options]
 pythonpath = ["server"]
+testpaths = ["server"]

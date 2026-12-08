@@ -18,6 +18,8 @@ type Turn = {
   pending?: boolean;
 };
 
+const MAX_HISTORY = 12; // server rejects longer histories
+
 function App() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
@@ -45,7 +47,7 @@ function App() {
       const res = await fetch("/api/agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history: history.current }),
+        body: JSON.stringify({ message, history: history.current.slice(-MAX_HISTORY) }),
       });
       if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
