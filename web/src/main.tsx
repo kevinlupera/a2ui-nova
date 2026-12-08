@@ -18,13 +18,6 @@ type Turn = {
   pending?: boolean;
 };
 
-const EXAMPLES = [
-  "Book a table for 2 in Lima this Friday",
-  "Compare 3 laptops for a developer under $1500",
-  "Plan a 3-day trip to Cusco",
-  "Create a quick survey about remote work",
-];
-
 function App() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
@@ -39,7 +32,7 @@ function App() {
   function newProcessor() {
     // A tap on a rendered button comes back here as an A2UI action and becomes the next turn.
     return new MessageProcessor([basicCatalog], (action: ActionPayload) =>
-      send(`[action] ${JSON.stringify(action)}`, `▶ ${action.name}`),
+      send(`[action] ${JSON.stringify(action)}`, action.name),
     );
   }
 
@@ -100,26 +93,14 @@ function App() {
   return (
     <div className="page">
       <header>
-        <p className="kicker">A2UI v1.0 · Amazon Nova Pro · Bedrock</p>
-        <h1>
-          The model <em>draws</em> the interface.
-        </h1>
-        <p className="lede">
-          Ask for anything. Nova answers with A2UI messages, the agent SDK validates them against a closed
-          component catalog, and this page renders native components. No HTML or JS from the model ever runs.
+        <h1>A2UI on Amazon Nova</h1>
+        <p>
+          Nova Pro replies with A2UI messages. The server checks them against the basic component catalog and
+          this page renders them. The model never sends HTML or JavaScript.
         </p>
       </header>
 
       <main>
-        {turns.length === 0 && (
-          <div className="examples">
-            {EXAMPLES.map((ex) => (
-              <button key={ex} onClick={() => send(ex)}>
-                {ex}
-              </button>
-            ))}
-          </div>
-        )}
         {turns.map((t) => (t.role === "user" ? <UserTurn key={t.id} turn={t} /> : <AgentTurn key={t.id} turn={t} />))}
       </main>
 
@@ -127,11 +108,11 @@ function App() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Describe what you need…"
+          placeholder="e.g. Book a table for 2 in Lima this Friday"
           maxLength={2000}
           aria-label="Message"
         />
-        <button disabled={busy || !input.trim()}>{busy ? "Drafting…" : "Send"}</button>
+        <button disabled={busy || !input.trim()}>Send</button>
       </form>
     </div>
   );
@@ -148,15 +129,10 @@ function AgentTurn({ turn }: { turn: Turn }) {
     0,
   );
   return (
-    <section className={`sheet${turn.pending ? " drafting" : ""}`}>
-      <div className="sheet-label">
-        <span>{surfaces.map((s) => `surface: ${s.id}`).join(" · ") || "surface: —"}</span>
-        <span>{count} components</span>
-        {turn.repairs.length > 0 && <span className="warn">{turn.repairs.length} repaired</span>}
-      </div>
+    <section className="sheet" aria-busy={turn.pending}>
       {turn.repairs.map((r, i) => (
-        <p key={i} className="repair">
-          Catalog rejected a draft: {r.split(" - Help")[0].slice(0, 180)}
+        <p key={i} className="note warn">
+          The catalog rejected a draft and Nova retried: {r.split(" - Help")[0].slice(0, 180)}
         </p>
       ))}
       {turn.text && <p className="agent-text">{turn.text}</p>}
@@ -165,11 +141,13 @@ function AgentTurn({ turn }: { turn: Turn }) {
           <A2uiSurface surface={s} />
         </div>
       ))}
-      {turn.pending && surfaces.length === 0 && <p className="hint">Nova is drafting…</p>}
-      {turn.error && <p className="error">Could not render this answer: {turn.error.slice(0, 240)}</p>}
+      {turn.pending && surfaces.length === 0 && <p className="note">Waiting for Nova…</p>}
+      {turn.error && <p className="note error">Could not render this answer: {turn.error.slice(0, 240)}</p>}
       {turn.messages.length > 0 && (
         <details>
-          <summary>view A2UI ({turn.messages.length} messages)</summary>
+          <summary>
+            A2UI messages: {turn.messages.length}, components: {count}
+          </summary>
           <pre>{JSON.stringify(turn.messages, null, 2)}</pre>
         </details>
       )}

@@ -22,7 +22,9 @@ fn = lambda_.DockerImageFunction(
     memory_size=1024,
     timeout=cdk.Duration.seconds(120),
     environment={"AWS_LWA_INVOKE_MODE": "response_stream", "MODEL_ID": MODEL_ID},
-    log_retention=logs.RetentionDays.ONE_WEEK,
+    log_group=logs.LogGroup(
+        stack, "Logs", retention=logs.RetentionDays.ONE_WEEK, removal_policy=cdk.RemovalPolicy.DESTROY
+    ),
 )
 
 # Nova is called through a cross-region inference profile, which routes to
