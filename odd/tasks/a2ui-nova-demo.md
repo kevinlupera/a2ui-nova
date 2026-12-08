@@ -20,7 +20,7 @@ Objective: blog post + deployed, interactive demo of A2UI generative UI driven b
 - [x] T1 S2 server (FastAPI SSE + Nova + A2UI SDK) + test — inline — 9964e90 (RED 6 fail → GREEN 6 pass)
 - [x] T2 S1 web client (Vite + A2UI renderer) — inline — f7c878c (browser e2e: form → action → confirmation)
 - [x] T3 S3 Dockerfile + CDK + deploy — inline — 156cda3 (live: https://s24ixjxawvssyzba6nn3udmu7m0fyaml.lambda-url.us-east-1.on.aws/)
-- T4 S4 post drafts — inline — reopened (rewrite for S6)
+- [x] T4 S4 post drafts — inline — ../drafts/a2ui-playground-amazon-nova.{en,es}.md (supersedes a2ui-amazon-nova-generative-ui.en.md)
 - [x] T5 S6 fork playground + Nova adapter + tests — inline — ../a2ui-nova-playground d61f575, 743e0b6 (RED→GREEN scripts/test-bedrock-openai.ts)
 - [x] T6 S6 evals Nova Pro: Express 9/12, JSON 10/12 (../a2ui-nova-playground/evals-nova-pro.json)
 - [x] T7 S3,S6 deploy fork on Lambda — inline — live https://6biymbhaqke5b7pc3gwy5uycmi0bbttt.lambda-url.us-east-1.on.aws/
